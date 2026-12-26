@@ -17,7 +17,11 @@
         {
           "photosPermission": "يستخدم التطبيق صورك لعرض أعمالك وصورة التحويل."
         }
-      ]
-    ]
+      ],
+      "expo-splash-screen"
+    ],
+    "splash": {
+      "backgroundColor": "#ffffff"
+    }
   }
 }
