@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "التقاء الفنيين",
+    "slug": "iltiqa",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "iltiqa",
+    "android": {
+      "package": "com.hussen9004.iltiqa",
+      "adaptiveIcon": {
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "يستخدم التطبيق صورك لعرض أعمالك وصورة التحويل."
+        }
+      ]
+    ]
+  }
+}
