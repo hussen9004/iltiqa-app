@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Alert, Image, Linking, SafeAreaView, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
-import { supabase as db } from './supabase';
+import { supabase as db, isSupabaseConfigured } from './supabase';
 
 const TRADES = ['مباني', 'كهرباء', 'ميكانيكا وسباكة', 'سيارات', 'جوالات', 'كاميرات وشبكات'];
 const right = { textAlign: 'right', writingDirection: 'rtl' };
@@ -158,10 +158,23 @@ export default function App() {
   const [user, setUser] = useState(null);
   const [admin, setAdmin] = useState(false);
   useEffect(() => {
+    if (!db) return undefined;
     const { data } = db.auth.onAuthStateChange((_, s) => setUser(s?.user ?? null));
     return () => data.subscription.unsubscribe();
   }, []);
-  useEffect(() => { setAdmin(false); if (user) db.rpc('is_admin').then((r) => setAdmin(!!r.data)); }, [user?.id]);
+  useEffect(() => { setAdmin(false); if (db && user) db.rpc('is_admin').then((r) => setAdmin(!!r.data)); }, [user?.id]);
+  if (!isSupabaseConfigured) {
+    return <SafeAreaView style={{ flex: 1, backgroundColor: '#eef2f3' }}>
+      <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 60 }}>
+        <T big>التقاء الفنيين</T>
+        <Card>
+          <T big>التطبيق يحتاج ربط قاعدة البيانات</T>
+          <T>لم يتم ربط Supabase بعد، لذلك تسجيل الدخول والبيانات غير متاحة حاليًا.</T>
+          <T>أضف رابط مشروع Supabase ومفتاح anon ثم أعد بناء التطبيق.</T>
+        </Card>
+      </ScrollView>
+    </SafeAreaView>;
+  }
   return <SafeAreaView style={{ flex: 1, backgroundColor: '#eef2f3' }}>
     <ScrollView contentContainerStyle={{ padding: 16, paddingTop: 40 }} keyboardShouldPersistTaps="handled">
       {!user ? <Auth /> : <>
